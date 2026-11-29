@@ -1,0 +1,45 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Unity (1_room_capture/quest_exporter)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+*.apk
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Large data: keep only small samples in data/samples/
+*.pcd
+*.ply
+*.obj
+*.glb
+*.usd
+*.usda
+*.usdc
+*.bag
+*.db3
+*.mcap
+*.bin
+!data/samples/*.pcd
+!data/samples/*.ply
+!data/samples/*.obj
+
+# Isaac Sim / Replicator output
+_out*/
+output/
