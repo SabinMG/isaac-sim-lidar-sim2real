@@ -1,0 +1,109 @@
+{
+  "room": "home_office",
+  "capture": "room_20261130_180509 (Quest 3), photos 2026-11-30 18:27",
+  "frame": "room frame from obj_to_usd.py: metres, Z-up, floor corner at origin. Desk wall x=2.63, window wall y=3.53, door wall x~0.19, radiator wall y=0",
+  "conventions": "pos = footprint centre on the floor; yaw: 0 front faces -y, 90 faces +x, -90 faces -x, 180 faces +y. Local x = right when looking at the front.",
+  "src_legend": {
+    "scan": "measured from the Quest global mesh (room.usd), +-3 cm",
+    "anchor": "Quest Space Setup anchor box",
+    "photo": "estimated from phone photos, could be off by 5-15 cm. REPLACE WITH TAPE",
+    "tape": "tape measure"
+  },
+
+  "recesses": [
+    {"opening": "WindowFrame_00", "depth": {"v": 0.25, "src": "photo"}, "back_label": "WINDOW_FRAME",
+     "note": "window niche; the back surface is the roller blind (keep it DOWN for all captures)"},
+    {"opening": "DoorFrame_01", "depth": {"v": 0.12, "src": "photo"}, "back_label": "WALL_FACE",
+     "note": "radiator niche (Space Setup labelled it as a door)"}
+  ],
+
+  "objects": [
+    {"name": "Desk", "type": "desk", "material": "Wood", "label": "TABLE",
+     "pos": [{"v": 2.305, "src": "scan"}, {"v": 1.785, "src": "scan"}], "yaw": -90,
+     "params": {
+       "W": {"v": 1.87, "src": "scan"}, "D": {"v": 0.65, "src": "scan"},
+       "H": {"v": 0.75, "src": "scan"}, "top_t": {"v": 0.03, "src": "photo"},
+       "legs": [
+         {"x": 0.865, "y": -0.29, "size": {"v": 0.05, "src": "photo"}},
+         {"x": 0.865, "y": 0.29, "size": {"v": 0.05, "src": "photo"}}
+       ],
+       "drawer_units": [
+         {"x": {"v": -0.735, "src": "photo"}, "y": 0.035, "W": {"v": 0.36, "src": "photo"},
+          "D": {"v": 0.58, "src": "photo"}, "H": {"v": 0.70, "src": "photo"}}
+       ]
+     }},
+
+    {"name": "MonitorLeft", "type": "monitor", "material": "Screen", "label": "SCREEN",
+     "pos": [{"v": 2.42, "src": "scan"}, {"v": 2.18, "src": "scan"}], "yaw": -90,
+     "params": {"W": {"v": 0.62, "src": "photo"}, "H": {"v": 0.37, "src": "scan"},
+                "bottom_z": {"v": 0.88, "src": "scan"}, "stand_z": 0.75}},
+    {"name": "MonitorRight", "type": "monitor", "material": "Screen", "label": "SCREEN",
+     "pos": [{"v": 2.42, "src": "scan"}, {"v": 1.43, "src": "scan"}], "yaw": -90,
+     "params": {"W": {"v": 0.62, "src": "photo"}, "H": {"v": 0.37, "src": "scan"},
+                "bottom_z": {"v": 0.88, "src": "scan"}, "stand_z": 0.75}},
+
+    {"name": "PrinterCabinet", "type": "cabinet", "material": "White", "label": "STORAGE",
+     "pos": [{"v": 2.46, "src": "scan"}, {"v": 0.43, "src": "scan"}], "yaw": -90,
+     "params": {"W": {"v": 0.82, "src": "scan"}, "D": {"v": 0.34, "src": "scan"}, "H": {"v": 0.78, "src": "scan"},
+                "t": {"v": 0.018, "src": "photo"}, "open_fraction": 0.5, "open_shelves": 1}},
+    {"name": "Printer", "type": "box", "material": "White", "label": "OTHER",
+     "pos": [{"v": 2.44, "src": "scan"}, {"v": 0.40, "src": "scan"}], "yaw": -90,
+     "params": {"W": {"v": 0.43, "src": "photo"}, "D": {"v": 0.33, "src": "photo"}, "H": {"v": 0.19, "src": "scan"}, "z0": 0.78}},
+
+    {"name": "UnderDeskBoxes", "type": "box", "material": "Other", "label": "STORAGE",
+     "pos": [{"v": 2.275, "src": "scan"}, {"v": 1.155, "src": "scan"}], "yaw": 0,
+     "params": {"W": {"v": 0.43, "src": "scan"}, "D": {"v": 0.45, "src": "scan"}, "H": {"v": 0.58, "src": "scan"}}},
+    {"name": "UnderDeskItem", "type": "box", "material": "Other", "label": "OTHER",
+     "pos": [{"v": 2.20, "src": "scan"}, {"v": 2.745, "src": "scan"}], "yaw": 0,
+     "params": {"W": 0.12, "D": 0.27, "H": 0.44}},
+
+    {"name": "Bookshelf", "type": "open_shelf", "material": "White", "label": "STORAGE",
+     "pos": [{"v": 2.245, "src": "photo"}, {"v": 3.335, "src": "photo"}], "yaw": 0,
+     "params": {"W": {"v": 0.77, "src": "photo"}, "D": {"v": 0.39, "src": "scan"}, "H": {"v": 1.39, "src": "anchor"},
+                "t": {"v": 0.035, "src": "photo"}, "cols": 2, "rows": 4, "back": false}},
+
+    {"name": "Safe", "type": "box", "material": "Black", "label": "STORAGE",
+     "pos": [{"v": 1.75, "src": "anchor"}, {"v": 3.33, "src": "anchor"}], "yaw": 0,
+     "params": {"W": {"v": 0.45, "src": "photo"}, "D": {"v": 0.38, "src": "scan"}, "H": {"v": 0.66, "src": "photo"}}},
+    {"name": "SafeTopBoard", "type": "box", "material": "White", "label": "TABLE",
+     "pos": [1.75, 3.33], "yaw": 0,
+     "params": {"W": {"v": 0.52, "src": "anchor"}, "D": 0.40, "H": 0.03, "z0": {"v": 0.66, "src": "photo"}}},
+    {"name": "BookStack", "type": "box", "material": "Other", "label": "OTHER",
+     "pos": [1.77, 3.40], "yaw": 0,
+     "params": {"W": 0.30, "D": 0.22, "H": {"v": 0.16, "src": "scan"}, "z0": 0.69}},
+
+    {"name": "Stool", "type": "stool", "material": "Wood", "label": "OTHER",
+     "pos": [{"v": 1.58, "src": "scan"}, {"v": 2.715, "src": "scan"}], "yaw": 0,
+     "params": {"W": {"v": 0.44, "src": "scan"}, "D": {"v": 0.50, "src": "scan"}, "H": {"v": 0.45, "src": "scan"},
+                "top_t": 0.025, "leg": 0.035}},
+
+    {"name": "OfficeChair", "type": "chair", "material": "Fabric", "label": "CHAIR",
+     "note": "moves between captures: put it back here (or update pos/yaw) before every scan",
+     "pos": [{"v": 1.47, "src": "scan"}, {"v": 1.93, "src": "scan"}], "yaw": {"v": 47.5, "src": "scan"},
+     "params": {"seat_h": {"v": 0.50, "src": "scan"}, "seat_w": {"v": 0.50, "src": "photo"}, "seat_d": {"v": 0.48, "src": "photo"},
+                "back_top": {"v": 1.29, "src": "scan"}, "back_w": {"v": 0.48, "src": "photo"}, "back_t": 0.08,
+                "base_r": {"v": 0.33, "src": "photo"}, "arm_h": {"v": 0.68, "src": "photo"}}},
+
+    {"name": "CardboardBox", "type": "box", "material": "Cardboard", "label": "OTHER",
+     "pos": [{"v": 0.485, "src": "scan"}, {"v": 1.835, "src": "scan"}], "yaw": 0,
+     "params": {"W": {"v": 0.41, "src": "scan"}, "D": {"v": 1.15, "src": "scan"}, "H": {"v": 0.99, "src": "scan"}}},
+
+    {"name": "Easel", "type": "easel", "material": "Wood", "label": "OTHER",
+     "pos": [{"v": 0.46, "src": "scan"}, {"v": 2.95, "src": "scan"}], "yaw": {"v": 60, "src": "photo"},
+     "params": {"mast_h": {"v": 2.0, "src": "photo"}, "canvas_w": {"v": 0.80, "src": "photo"},
+                "canvas_h": {"v": 0.60, "src": "photo"}, "canvas_z": {"v": 0.88, "src": "scan"}, "tilt": {"v": 10, "src": "photo"}}},
+    {"name": "PaintSupplies", "type": "box", "material": "Other", "label": "OTHER",
+     "note": "Space Setup anchor Storage_00 here is 0.81 m tall; photos show only low items (~0.3 m). Check.",
+     "pos": [0.50, 2.75], "yaw": 0,
+     "params": {"W": 0.40, "D": 0.45, "H": {"v": 0.30, "src": "photo"}}},
+
+    {"name": "DoorLeaf", "type": "box", "material": "Door", "label": "DOOR_LEAF",
+     "note": "door CLOSED (confirmed for the Quest scan); keep it closed for every capture",
+     "pos": [{"v": 0.305, "src": "scan"}, {"v": 0.505, "src": "scan"}], "yaw": 0,
+     "params": {"W": 0.05, "D": {"v": 0.95, "src": "scan"}, "H": {"v": 2.0, "src": "scan"}}},
+
+    {"name": "Radiator", "type": "radiator", "material": "White", "label": "OTHER",
+     "pos": [{"v": 0.78, "src": "photo"}, {"v": -0.04, "src": "photo"}], "yaw": 180,
+     "params": {"W": {"v": 0.60, "src": "photo"}, "H": {"v": 0.85, "src": "photo"}, "D": 0.10, "z0": {"v": 0.10, "src": "photo"}}}
+  ]
+}

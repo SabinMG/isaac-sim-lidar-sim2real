@@ -5,6 +5,9 @@
 __pycache__/
 *.pyc
 .venv/
+*.egg-info/
+build/
+dist/
 venv/
 .ipynb_checkpoints/
 
@@ -39,6 +42,11 @@ venv/
 !data/samples/*.pcd
 !data/samples/*.ply
 !data/samples/*.obj
+
+# Per-capture outputs (Quest exports, generated room models)
+data/room_capture/
+data/room_model/
+data/photos/
 
 # Isaac Sim / Replicator output
 _out*/
