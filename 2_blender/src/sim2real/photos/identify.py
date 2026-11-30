@@ -93,6 +93,8 @@ def main(argv=None):
     p.add_argument("--out", required=True, help="extra_boxes.json to write")
     p.add_argument("--max-photos", type=int, default=8, help="send at most this many photos (default 8)")
     p.add_argument("--dry-run", action="store_true", help="show what would be sent; no API call")
+    p.add_argument("--context", default="", help="facts Claude can't see in the photos, e.g. "
+                   "\"the door was closed during the scan; the blind was down\"")
     add_backend_arg(p)
     args = p.parse_args(argv)
 
@@ -105,6 +107,8 @@ def main(argv=None):
     prompt = (f"{describe_room(args.anchors)}\n\nUnexplained scan clusters (axis-aligned bounds in the room frame):\n"
               f"{cluster_text}\n\nIdentify every cluster using the photos. Also list objects you can see in the "
               f"photos that are in no cluster and no labelled anchor.")
+    if args.context:
+        prompt += f"\n\nFacts from the person who scanned the room (trust these): {args.context}"
     content.append({"type": "text", "text": prompt})
 
     if args.dry_run:

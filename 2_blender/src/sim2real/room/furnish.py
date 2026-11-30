@@ -272,6 +272,8 @@ def main(argv=None):
     p.add_argument("--out", required=True, help="furniture.json to write")
     p.add_argument("--max-photos", type=int, default=8)
     p.add_argument("--dry-run", action="store_true", help="print the prompt; no API call")
+    p.add_argument("--context", default="", help="facts Claude can't see in the photos, e.g. "
+                   "\"the door was closed during the scan; the blind was down\"")
     add_backend_arg(p)
     args = p.parse_args(argv)
 
@@ -286,6 +288,8 @@ def main(argv=None):
 
     photos = list_photos(args.photos, args.max_photos)
     prompt = build_prompt(anchor_boxes, extra)
+    if args.context:
+        prompt += f"\n\nFacts from the person who scanned the room (trust these): {args.context}"
     if args.dry_run:
         print(SYSTEM + "\n\n" + prompt)
         return 0

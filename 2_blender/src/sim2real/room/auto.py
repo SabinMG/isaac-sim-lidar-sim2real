@@ -46,6 +46,7 @@ def main(argv=None):
     p.add_argument("--no-claude", action="store_true", help="skip the Claude API steps")
     p.add_argument("--redo-claude", action="store_true", help="ask Claude again even if results exist")
     p.add_argument("--blender", help="path to Blender")
+    p.add_argument("--context", default="", help="facts for Claude, e.g. \"door closed during the scan\"")
     add_backend_arg(p)
     args = p.parse_args(argv)
 
@@ -81,7 +82,7 @@ def main(argv=None):
     else:
         from ..photos import identify                      # imported here: only needed with Claude
         identify.main(["--photos", args.photos, "--anchors", anchors, "--draft", f("extra_boxes_draft.json"),
-                       "--out", extra, "--backend", args.backend])
+                       "--out", extra, "--backend", args.backend, "--context", args.context])
 
     print("== 5/8 box room with the extra boxes")
     box_room.main(["--anchors", anchors, "--extra", extra, "--out", f("box_room.usda")])
@@ -94,7 +95,7 @@ def main(argv=None):
     else:
         target = spec if not os.path.exists(spec) else os.path.join(spec_dir, "furniture.generated.json")
         furnish.main(["--anchors", anchors, "--extra", extra, "--photos", args.photos, "--out", target,
-                      "--backend", args.backend])
+                      "--backend", args.backend, "--context", args.context])
 
     models = [f("box_room.usda")]
     print("== 7/8 detailed room")
@@ -106,5 +107,6 @@ def main(argv=None):
 
     print("== 8/8 check: models vs scan")
     check.main(["--scan", f("room.usd"), "--models", *models, "--out", f("check.json")])
-    print(f"\n[auto] done. Open {models[-1]} in Blender to review; edit {spec} and re-run to refine.")
+    print(f"\n[auto] done. Review/edit by hand: sim2real room edit --room {args.room}   "
+          f"(Cmd+S in Blender -> {f('room_final.usd')})")
     return 0

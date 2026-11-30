@@ -1,7 +1,21 @@
 # 2. Room model (Blender → USD)
 
-Turns the Quest export from step 1 (`room_mesh.obj` + `room_anchors.json`) into a clean, aligned `room.usd`
-for Isaac Sim. It's a single headless Blender script, so it is reproducible and needs no manual clicking.
+Turns the Quest export from step 1 (`room_mesh.obj` + `room_anchors.json`), plus a few phone photos, into
+simulation-ready USD room models for Isaac Sim. The tools are the `sim2real` Python package in `src/`.
+
+## In short
+
+1. **Quest:** run Space Setup, then the exporter app.
+2. **Photos:** take 4–8 photos of the room with your phone.
+3. **Mac** (Quest and phone connected by USB):
+   ```bash
+   source .venv/bin/activate
+   sim2real quest pull
+   sim2real photos fetch --count 6 --out data/photos/myroom
+   sim2real room auto --room myroom --photos data/photos/myroom --context "door closed"
+   ```
+4. **Edit (optional):** `sim2real room edit --room myroom`, change things in Blender, then press Cmd+S.
+5. **Result:** `data/room_model/myroom/room_final.usd` is ready for Isaac Sim.
 
 ## New room: the whole flow, no manual steps
 
@@ -13,7 +27,16 @@ sim2real quest pull                                          # newest export -> 
 sim2real photos fetch --count 6 --out data/photos/bedroom
 # 3. Everything else:
 sim2real room auto --room bedroom --capture latest --photos data/photos/bedroom
+# 4. Hand-edit in Blender (optional): move/resize/add/delete objects, then Cmd+S
+sim2real room edit --room bedroom
 ```
+
+**Manual editing (`sim2real room edit`)** opens the generated `detailed_room.usda` in Blender. Every Cmd+S
+saves your editable copy `room_edit.blend` **and** exports `data/room_model/<room>/room_final.usd`, the file to
+use in Isaac Sim (Z-up, metres, same frame). `room auto` never touches these two files, so re-running it is
+safe. Running `room edit` again reopens your edits. `--reset` starts over from a newly generated model (the old
+`.blend` is kept as a backup), `--source box_room.usda` starts from the box room, and `--export` re-exports
+without opening Blender. Note what you changed by hand for the write-up: hand edits have no `src` tags.
 
 `room auto` converts the scan, builds the box room, finds objects the anchors miss, asks **Claude** to name them
 and to draft a furniture spec, builds the detailed room and checks every model against the scan:
@@ -34,8 +57,26 @@ overwritten. Use `--redo-claude` to ask again (the new draft goes to `furniture.
 `--no-claude` to run without an API key (the clusters stay unnamed, and the detailed room is built only if a
 spec exists).
 
-**Cost:** two Claude Opus 5.5 requests per new room (identify + furnish), with photos, roughly 10-40 cents.
-They need `ANTHROPIC_API_KEY` (console.anthropic.com).
+**Two ways to reach Claude** (`--backend`, or set `SIM2REAL_CLAUDE`):
+
+| Backend | Uses | Setup |
+|---|---|---|
+| `claude-code` | your local **Claude Code** login (e.g. your Claude subscription), via `claude -p` headless, no tools | Claude Code installed and logged in (`claude` works in a terminal) |
+| `api` | an **Anthropic API key**, billed per request (two Claude Opus 5.5 requests per new room) | `export ANTHROPIC_API_KEY=...` from console.anthropic.com |
+| `auto` (default) | `api` if `ANTHROPIC_API_KEY` is set, otherwise `claude-code` | – |
+
+Both backends get the same photos and prompt and return the same structured answer.
+
+**Tell Claude what the photos can't show** with `--context`, for example
+`--context "the door was closed during the scan; the roller blind was down"`.
+
+**First real run (this room, `--backend claude-code`, no `--context`, 2026-11-30):** identify took 37 s and
+furnish took 152 s. Claude named all 8 clusters (high confidence for the chair, easel and cardboard boxes; low
+for the two door fragments and the under-desk item). It recognised the second "door" anchor as the radiator
+niche. It left out the door leaf because it couldn't tell from the photos whether the door was open, so that
+case needs `--context`. Its draft has 90 values (39 `scan`, 51 `claude`) and scored **84.5% within 10 cm**,
+versus 89.2% for the hand-written spec in `rooms/home_office/` and 84.1% for the box room. It is a reasonable
+starting point, not a finished model.
 
 Always review the result in Blender. The furniture is a *draft*. It is good enough to start with, but the
 `claude` values are estimates.
@@ -68,12 +109,11 @@ sim2real room box --anchors data/room_model/room_anchors_roomframe.json \
     --extra data/room_model/extra_boxes.json --out data/room_model/box_room.usda
 ```
 
-`identify` sends the photos and the cluster list to the Claude API (Claude Opus 5.5) and gets back a name, label,
+`identify` sends the photos and the cluster list to Claude (via the API or local Claude Code, see `--backend`) and gets back a name, label,
 description and confidence for each cluster. **Claude only names the boxes. Positions and sizes stay exactly as
 measured by the scan.** Review the output before using it. Low-confidence entries are marked in their `note`, and
-the full answer is saved next to it as `extra_boxes.claude.json`. It needs an API key (`export ANTHROPIC_API_KEY=...`
-from console.anthropic.com, or `ant auth login`). Each run is one billed request. Use `--dry-run` to see what would
-be sent without calling the API.
+the full answer is saved next to it as `extra_boxes.claude.json`. It uses the backend chosen by `--backend` (see above). Use `--dry-run` to see what would be sent without
+calling Claude.
 
 | Command | Does |
 |---|---|
@@ -82,6 +122,7 @@ be sent without calling the API.
 | `sim2real room missing` | scan clusters not covered by the box room → `extra_boxes_draft.json` |
 | `sim2real room detailed` | anchors + furniture spec → `detailed_room.usda` |
 | `sim2real room furnish` | Claude drafts `furniture.json` from photos, fitted to the scan |
+| `sim2real room edit` | hand-edit in Blender; Cmd+S exports `room_final.usd` |
 | `sim2real room check` | how well each model matches the scan |
 | `sim2real room pipeline` | convert → box → missing → detailed (no Claude) |
 | `sim2real room auto` | **new room end to end**, including Claude |

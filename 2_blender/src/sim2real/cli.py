@@ -10,6 +10,7 @@ COMMANDS = {
     ("room", "missing"): ("sim2real.room.missing", "find scan clusters missing from the box room -> draft boxes JSON"),
     ("room", "detailed"): ("sim2real.room.detailed", "anchors + furniture spec -> detailed_room.usda"),
     ("room", "furnish"): ("sim2real.room.furnish", "Claude drafts furniture.json from photos (fitted to the scan)"),
+    ("room", "edit"): ("sim2real.room.edit", "hand-edit the room in Blender; Cmd+S exports room_final.usd"),
     ("room", "check"): ("sim2real.room.check", "measure how well each room model matches the scan"),
     ("room", "pipeline"): ("sim2real.room.pipeline", "run convert -> box -> missing -> detailed in one go"),
     ("room", "auto"): ("sim2real.room.auto", "NEW ROOM end to end: convert, Claude identify + furnish, build, check"),

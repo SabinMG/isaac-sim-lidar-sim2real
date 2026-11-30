@@ -4,6 +4,12 @@
 
 > Status: 🚧 in progress
 
+<p align="center">
+  <img src="docs/images/hardware_l2_quest3.jpg" width="640"
+       alt="Unitree L2 LiDAR on a round base plate next to a Meta Quest 3 headset, on a 45 x 60 cm cutting mat">
+  <br><em>The hardware: Unitree L2 LiDAR (left) and Meta Quest 3 (right), on a 45 × 60 cm cutting mat for scale.</em>
+</p>
+
 <!-- Add a GIF or the 3 key images here once available:
      Quest capture → Isaac Sim digital twin → real-vs-sim difference map -->
 
@@ -27,6 +33,25 @@ Robots are increasingly trained and tested in simulation before they touch the r
 | 4 | Record real L2 scans | Unitree L2, ROS 2 | [`4_real_l2/`](4_real_l2/) |
 | 5 | Compare real vs simulated | Open3D, CloudCompare, Python | [`5_analysis/`](5_analysis/) |
 | 6 | Synthetic data (next) | Isaac Sim Replicator | [`3_isaac_sim/scripts/`](3_isaac_sim/scripts/) |
+
+## Quick start: scan a room → simulation-ready USD
+
+One-time setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` (plus Blender, and Claude
+Code logged in or an `ANTHROPIC_API_KEY`). Then, for each room:
+
+1. **Quest:** run Space Setup, then the exporter app.
+2. **Photos:** take 4–8 photos of the room with your phone.
+3. **Mac** (Quest and phone connected by USB):
+   ```bash
+   source .venv/bin/activate
+   sim2real quest pull
+   sim2real photos fetch --count 6 --out data/photos/myroom
+   sim2real room auto --room myroom --photos data/photos/myroom --context "door closed"
+   ```
+4. **Edit (optional):** `sim2real room edit --room myroom`, change things in Blender, then press Cmd+S.
+5. **Result:** `data/room_model/myroom/room_final.usd` is ready for Isaac Sim.
+
+Details: [`2_blender/README.md`](2_blender/README.md).
 
 ## Sensor: Unitree L2
 
