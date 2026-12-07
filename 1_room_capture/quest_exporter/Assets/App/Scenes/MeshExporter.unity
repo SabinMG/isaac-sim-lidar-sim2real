@@ -9112,7 +9112,7 @@ MonoBehaviour:
   requestPermissionAndLoad: 1
   menuButtons: 0100000002000000
   panelSettings: {fileID: 11400000, guid: 04e81c9aa9ddb498a8fbe4b344fea63e, type: 2}
-  menuDistance: 0.6
+  menuDistance: 0.8
   menuHeightOffset: -0.1
   panelPixelsPerUnit: 1000
   rayLength: 2
@@ -11519,7 +11519,7 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 299941231}
-  - {fileID: 1757225154}
   - {fileID: 85031617}
   - {fileID: 255295788}
   - {fileID: 1116383352}
+  - {fileID: 1757225154}
