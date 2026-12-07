@@ -9,8 +9,13 @@ Fallback if the Quest mesh is unusable: a phone scan (Polycam / Scaniverse) expo
 
 ## Project
 
-`quest_exporter/` is a Unity 6000.3 (URP) project. All the logic lives in a single script,
-`Assets/App/Scripts/RoomMeshExporter.cs`.
+`quest_exporter/` is a Unity 6000.3 (URP) project. Scripts live in `Assets/App/Scripts/`:
+
+- `Exporter/`: `RoomMeshExporter` (the only MonoBehaviour; wires everything up and reads controller input),
+  `RoomExportModel` (room loading + export), `MrukRoomLoader`, `ObjMeshWriter`, `AnchorJsonWriter`, `ZUpFrame`.
+- `UI/`: an in-headset menu built with UI Toolkit (world-space panel, Unity 6.2+) using Model-View-Presenter:
+  `ExportMenuView` (UI Toolkit, layout in `UI/Resources/ExportMenu.uxml` + `.uss`), `ExportMenuPresenter`
+  (connects view and model), `IExportMenuView`.
 
 ### One-time setup
 
@@ -32,6 +37,10 @@ Fallback if the Quest mesh is unusable: a phone scan (Polycam / Scaniverse) expo
      Leave *Permission Requests On Startup > Scene* **off**, because the exporter requests it itself.
    - Add the **MRUK** prefab with *Scene Settings > Data Source = Device* and *Load Scene On Startup* **off**.
    - Add an empty GameObject with `RoomMeshExporter` (*Request Permission And Load* on).
+   - Menu: *Assets > Create > UI Toolkit > Panel Settings Asset*, set its **Render Mode = World Space** and
+     **Pixels Per Unit = 1000** (the 480 px menu becomes 48 cm wide), and assign it
+     to `RoomMeshExporter` > *Panel Settings*. (Unity 6000.3 only allows setting the render mode on the asset, not from code.)
+     Without it the menu is disabled but export still works.
 
    The exporter asks for the "spatial data" permission, loads the room, and exports it.
    If the headset has no room yet, it opens Space Setup automatically.
@@ -43,8 +52,11 @@ Fallback if the Quest mesh is unusable: a phone scan (Polycam / Scaniverse) expo
    slowly (floor, walls, furniture). This scan is the room model, so its quality limits every later result.
 3. The exporter writes on room load to `/sdcard/Android/data/<package name>/files/room_<timestamp>/`.
    Controller buttons:
-   - **A**: export again
-   - **B**: re-run Space Setup, then reload and export
+   - **A** or **B**: open/close the menu in front of you
+   - **Right-controller ray** (shown while the menu is open) or **thumbstick up/down**: select *Space Setup*, *Export* or *Close*
+   - **Index trigger**: press the selected button
+   *Space Setup* re-runs the system room scan, then reloads and exports. *Export* exports again.
+   The menu's status line shows progress and the export folder name.
    Check it with `adb logcat -s Unity | grep RoomMeshExporter`.
 4. Pull the files to the Mac:
    ```bash

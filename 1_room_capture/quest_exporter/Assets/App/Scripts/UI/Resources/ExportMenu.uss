@@ -1,0 +1,89 @@
+.menu {
+    width: 480px;
+    padding: 24px;
+    background-color: rgba(20, 22, 28, 0.92);
+    border-radius: 16px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.title {
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: rgb(240, 240, 240);
+    margin-bottom: 16px;
+    -unity-text-align: middle-center;
+}
+
+.menu-button {
+    height: 64px;
+    margin: 6px 0;
+    font-size: 26px;
+    color: rgb(240, 240, 240);
+    background-color: rgb(48, 54, 66);
+    border-radius: 10px;
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    -unity-text-align: middle-center;
+}
+
+.menu-button--secondary {
+    background-color: rgb(36, 38, 44);
+}
+
+.menu-button:hover,
+.menu-button.selected {
+    border-color: rgb(80, 170, 255);
+    background-color: rgb(58, 74, 98);
+}
+
+.menu-button:disabled {
+    opacity: 0.4;
+}
+
+.result {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border-width: 2px;
+}
+
+.result--ok {
+    background-color: rgba(40, 120, 70, 0.35);
+    border-color: rgb(80, 200, 120);
+}
+
+.result--warn {
+    background-color: rgba(150, 110, 20, 0.35);
+    border-color: rgb(240, 180, 60);
+}
+
+.result-title {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(240, 240, 240);
+    -unity-text-align: middle-center;
+}
+
+.result-detail {
+    margin-top: 4px;
+    font-size: 18px;
+    color: rgb(220, 230, 220);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.status {
+    margin-top: 14px;
+    font-size: 20px;
+    color: rgb(190, 220, 255);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.hint {
+    margin-top: 8px;
+    font-size: 16px;
+    color: rgb(140, 140, 150);
+    -unity-text-align: middle-center;
+}

@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="ExportMenu.uss" />
+    <ui:VisualElement name="menu" class="menu">
+        <ui:Label text="Room Exporter" class="title" />
+        <ui:VisualElement name="result" class="result" style="display: none;">
+            <ui:Label name="result-title" text="Export complete" class="result-title" />
+            <ui:Label name="result-detail" text="" class="result-detail" />
+        </ui:VisualElement>
+        <ui:Button name="space-setup" text="Space Setup" class="menu-button" />
+        <ui:Button name="export" text="Export" class="menu-button" />
+        <ui:Button name="close" text="Close" class="menu-button menu-button--secondary" />
+        <ui:Label name="status" text="Ready" class="status" />
+        <ui:Label text="Point or stick: select   Trigger: press   A / B: close" class="hint" />
+    </ui:VisualElement>
+</ui:UXML>

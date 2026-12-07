@@ -1,9 +1,11 @@
 // MrukRoomLoader.cs
 // MRUK bootstrap, scene permission request, room loading and Space Setup.
-// Plain C# class (not a MonoBehaviour); RoomMeshExporter owns and drives it.
+// Plain C# class (not a MonoBehaviour); RoomExportModel owns and drives it.
 
+using System;
 using Meta.XR.MRUtilityKit;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace SpaceOrigin.XRMeshExporter
 {
@@ -11,6 +13,14 @@ namespace SpaceOrigin.XRMeshExporter
     {
         private const string ScenePermission = "com.oculus.permission.USE_SCENE";
         private bool busy;
+
+        /// <summary>Human-readable progress messages (also logged).</summary>
+        public event Action<string> StatusChanged;
+
+        /// <summary>Raised when a load / Space Setup starts (true) or ends (false).</summary>
+        public event Action<bool> BusyChanged;
+
+        public bool IsBusy => busy;
 
         /// <summary>
         /// If the scene has no MRUK (the "MR Utility Kit" building block), create one.
@@ -43,11 +53,11 @@ namespace SpaceOrigin.XRMeshExporter
                 return;
             }
 
-            Debug.Log("[RoomMeshExporter] Requesting scene permission...");
+            Report("Requesting scene permission...");
             var callbacks = new UnityEngine.Android.PermissionCallbacks();
             callbacks.PermissionGranted += _ => LoadRoom();
-            callbacks.PermissionDenied += _ => Debug.LogError(
-                "[RoomMeshExporter] Scene permission denied. Enable it in Settings > Privacy & Safety > App Permissions > Spatial data, then restart.");
+            callbacks.PermissionDenied += _ => ReportError(
+                "Scene permission denied. Enable it in Settings > Privacy & Safety > App Permissions > Spatial data, then restart.");
             UnityEngine.Android.Permission.RequestUserPermission(ScenePermission, callbacks);
 #else
             // Editor / Quest Link: no Android permission dialog.
@@ -59,27 +69,51 @@ namespace SpaceOrigin.XRMeshExporter
         public async void LoadRoom()
         {
             if (busy || MRUK.Instance == null) return;
-            busy = true;
+            SetBusy(true);
             try
             {
+                Report("Loading room...");
                 var result = await MRUK.Instance.LoadSceneFromDevice(requestSceneCaptureIfNoDataFound: true);
-                Debug.Log($"[RoomMeshExporter] LoadSceneFromDevice: {result}");
                 if (result == MRUK.LoadDeviceResult.NoRoomsFound)
-                    Debug.LogError("[RoomMeshExporter] No room found. Complete Space Setup (press B to start it).");
+                    ReportError("No room found. Run Space Setup first.");
+                else
+                    Report($"Room load: {result}");
             }
-            finally { busy = false; }
+            finally { SetBusy(false); }
         }
 
         /// <summary>Opens the system Space Setup flow, then reloads the room (which triggers an export).</summary>
         public async void RunSpaceSetupThenLoad()
         {
             if (busy) return;
-            busy = true;
+            SetBusy(true);
             bool ok;
-            try { ok = await OVRScene.RequestSpaceSetup(); }
-            finally { busy = false; }
-            Debug.Log($"[RoomMeshExporter] Space Setup finished: {ok}");
+            try
+            {
+                Report("Running Space Setup...");
+                ok = await OVRScene.RequestSpaceSetup();
+            }
+            finally { SetBusy(false); }
+            Report($"Space Setup finished: {ok}");
             LoadRoom();
+        }
+
+        private void SetBusy(bool value)
+        {
+            busy = value;
+            BusyChanged?.Invoke(value);
+        }
+
+        private void Report(string msg)
+        {
+            Debug.Log("[RoomMeshExporter] " + msg);
+            StatusChanged?.Invoke(msg);
+        }
+
+        private void ReportError(string msg)
+        {
+            Debug.LogError("[RoomMeshExporter] " + msg);
+            StatusChanged?.Invoke(msg);
         }
     }
 }
